@@ -3,11 +3,11 @@
 # ---------------------------------------------------------------
 title: daelious
 author:
-  name: daelious            # TODO: your display name
+  name: Keith Meyer
   handle: daelious
   role: "DevOps Engineer → AI Engineer"
   location: ""              # e.g. "Somewhere, Earth" (leave blank to hide)
-  email: ""                 # optional public contact email (leave blank to hide)
+  email: "meyer.keith@gmail.com"
 description: >-
   DevOps-minded software engineer moving into AI engineering.
   Writing about infrastructure, LLM systems, and the music and games I make for fun.
