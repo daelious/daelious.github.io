@@ -1,0 +1,18 @@
+---
+import Page from "../layouts/Page.astro";
+import { now } from "../config";
+// A "now" page (nownownow.com). Update it every month or two.
+const updated = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
+---
+<Page title="Now" subtitle="What I'm focused on at the moment.">
+  <p><em>Last updated: {updated}</em></p>
+  <h2>Work &amp; learning</h2>
+  <ul>{now.map((n) => <li>{n}</li>)}</ul>
+  <h2>Reading / watching</h2>
+  <ul><li><em>Add a book, course, or paper you're working through.</em></li></ul>
+  <h2>Making</h2>
+  <ul>
+    <li><strong>Music:</strong> <em>What's on the workbench?</em></li>
+    <li><strong>Games:</strong> <em>Current jam or prototype.</em></li>
+  </ul>
+</Page>

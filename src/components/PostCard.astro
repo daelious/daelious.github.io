@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDate, readingMinutes } from "../utils";
+interface Props { post: CollectionEntry<"blog">; }
+const { post } = Astro.props;
+const { title, description, date, tags } = post.data;
+const summary = description ?? (post.body ?? "").replace(/<!--[\s\S]*?-->/g, "").replace(/[#*`>\[\]]/g, "").trim().split(/\s+/).slice(0, 32).join(" ") + "…";
+---
+<article class="post-card" data-tags={tags.map((t) => t.toLowerCase()).join(" ")}>
+  <div class="post-meta">
+    <time datetime={date.toISOString()}>{formatDate(date)}</time>
+    <span>· {readingMinutes(post.body ?? "")} min read</span>
+  </div>
+  <h3><a href={`/blog/${post.id}/`}>{title}</a></h3>
+  <p>{summary}</p>
+  {tags.length > 0 && <ul class="tags">{tags.map((t) => <li class="tag">#{t}</li>)}</ul>}
+</article>

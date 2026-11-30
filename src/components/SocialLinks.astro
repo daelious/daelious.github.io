@@ -1,0 +1,6 @@
+---
+import { socialLinks } from "../config";
+---
+<ul class="social">
+  {socialLinks().map((l) => <li><a href={l.href} rel={l.label === "RSS" ? undefined : "me"}>{l.label}</a></li>)}
+</ul>

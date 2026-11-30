@@ -1,0 +1,12 @@
+---
+import Page from "../layouts/Page.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { categories, projects } from "../data";
+---
+<Page title="Projects" subtitle="Infrastructure, AI experiments, games and music — the things I've built and am building." wide>
+  <div class="filters" role="group" aria-label="Filter projects by category" data-filter-target=".grid .project-card" data-filter-attr="category" data-filter-param="category">
+    <button class="chip is-active" data-value="">All</button>
+    {Object.entries(categories).map(([key, label]) => <button class="chip" data-value={key}>{label}</button>)}
+  </div>
+  <div class="grid">{projects.map((project) => <ProjectCard project={project} />)}</div>
+</Page>
