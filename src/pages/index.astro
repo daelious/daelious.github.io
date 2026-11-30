@@ -1,0 +1,96 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import PostCard from "../components/PostCard.astro";
+import { author, now, social } from "../config";
+import { projects } from "../data";
+
+const featured = projects.filter((p) => p.featured).slice(0, 3);
+const posts = (await getCollection("blog", (p) => !p.data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+---
+<Base>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">{author.role}</p>
+        <h1>I build reliable infrastructure — <span class="grad">and the AI systems that run on it.</span></h1>
+        <p class="lead">
+          I'm {author.name}, a DevOps-focused software engineer moving into AI engineering.
+          I care about the unglamorous parts that make AI actually work in production:
+          deployment, observability, evaluation, cost and reliability.
+          After hours I make music and small games.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="/projects/">See my work</a>
+          <a class="btn" href="/blog/">Read the blog</a>
+        </div>
+      </div>
+      <div class="terminal" aria-label="About me, as a terminal session">
+        <div class="terminal-bar"><span></span><span></span><span></span><em>~/{author.handle}</em></div>
+        <pre><code><span class="p">$</span> whoami
+{author.handle} — {author.role}
+
+<span class="p">$</span> cat now.txt
+{now.map((n) => <Fragment><span class="ok">✓</span> {n}{"\n"}</Fragment>)}
+<span class="p">$</span> ls ~/interests
+<span class="d">mlops/</span>  <span class="d">llm-systems/</span>  <span class="d">platform/</span>  <span class="d">music/</span>  <span class="d">games/</span>
+
+<span class="p">$</span> <span class="cursor">▍</span></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="pillars">
+        <div class="pillar">
+          <h3><span class="pill-icon">⚙</span> DevOps &amp; Platform</h3>
+          <p>CI/CD, infrastructure as code, Kubernetes, and observability. Systems that deploy safely and tell you when they're unhappy.</p>
+        </div>
+        <div class="pillar">
+          <h3><span class="pill-icon">◆</span> AI Engineering</h3>
+          <p>LLM applications, RAG, agents and evals — built with the same rigor as any other production service.</p>
+        </div>
+        <div class="pillar">
+          <h3><span class="pill-icon">♪</span> Music &amp; Games</h3>
+          <p>Where I go to make things purely for fun. Tracks, sketches and jam games that occasionally get finished.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>Featured work</h2><a href="/projects/">All projects →</a></div>
+      <div class="grid">{featured.map((project) => <ProjectCard project={project} />)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>Latest writing</h2><a href="/blog/">All posts →</a></div>
+      <div class="post-list">
+        {posts.length ? posts.map((post) => <PostCard post={post} />) : <p class="muted">No posts yet — soon.</p>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-card">
+        <div>
+          <h2>Let's build something.</h2>
+          <p class="muted">Open to AI engineering and platform roles, collaborations, and conversations about running AI in production.</p>
+        </div>
+        <div class="cta">
+          {author.email && <a class="btn btn-primary" href={`mailto:${author.email}`}>Email me</a>}
+          {social.linkedin && <a class="btn" href={`https://www.linkedin.com/in/${social.linkedin}`}>LinkedIn</a>}
+          <a class="btn" href={`https://github.com/${social.github}`}>GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,16 @@
+---
+import { categories, type Project } from "../data";
+interface Props { project: Project; }
+const { project: p } = Astro.props;
+---
+<article class="project-card" data-category={p.category}>
+  <div class="project-top">
+    <span class={`badge badge-${p.category}`}>{categories[p.category]}</span>
+    {p.status && <span class="status">{p.status}</span>}
+  </div>
+  <h3>{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h3>
+  <p>{p.description}</p>
+  {p.embed && <div class="embed"><iframe src={p.embed} loading="lazy" title={p.name} allow="autoplay; encrypted-media" frameborder="0"></iframe></div>}
+  {p.stack && <ul class="stack">{p.stack.map((s) => <li>{s}</li>)}</ul>}
+  {p.links && <div class="project-links">{p.links.map((l) => <a href={l.url}>{l.label} →</a>)}</div>}
+</article>

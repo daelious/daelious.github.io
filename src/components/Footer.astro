@@ -1,0 +1,10 @@
+---
+import { author } from "../config";
+import SocialLinks from "./SocialLinks.astro";
+---
+<footer class="site-footer">
+  <div class="container footer-wrap">
+    <p class="muted">&copy; {new Date().getFullYear()} {author.name} · Built with Astro, hosted on GitHub Pages.</p>
+    <SocialLinks />
+  </div>
+</footer>

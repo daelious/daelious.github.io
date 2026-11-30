@@ -1,0 +1,22 @@
+---
+import { getCollection } from "astro:content";
+import Page from "../../layouts/Page.astro";
+import PostCard from "../../components/PostCard.astro";
+
+const posts = (await getCollection("blog", (p) => !p.data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const tags = [...new Set(posts.flatMap((p) => p.data.tags.map((t) => t.toLowerCase())))].sort();
+---
+<Page title="Blog" subtitle="Notes on infrastructure, AI engineering, and the things I make for fun." wide>
+  {tags.length > 0 && (
+    <div class="filters" role="group" aria-label="Filter posts by tag" data-filter-target=".post-list .post-card" data-filter-attr="tags" data-filter-param="tag">
+      <button class="chip is-active" data-value="">All</button>
+      {tags.map((t) => <button class="chip" data-value={t}>#{t}</button>)}
+    </div>
+  )}
+  <div class="post-list">
+    {posts.length ? posts.map((post) => <PostCard post={post} />) : <p class="muted">No posts yet.</p>}
+  </div>
+  <p class="muted small">Subscribe via <a href="/rss.xml">RSS</a>.</p>
+</Page>
