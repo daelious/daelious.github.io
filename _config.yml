@@ -1,0 +1,68 @@
+# ---------------------------------------------------------------
+# Site settings — edit these first.
+# ---------------------------------------------------------------
+title: daelious
+author:
+  name: daelious            # TODO: your display name
+  handle: daelious
+  role: "DevOps Engineer → AI Engineer"
+  location: ""              # e.g. "Somewhere, Earth" (leave blank to hide)
+  email: ""                 # optional public contact email (leave blank to hide)
+description: >-
+  DevOps-minded software engineer moving into AI engineering.
+  Writing about infrastructure, LLM systems, and the music and games I make for fun.
+url: "https://daelious.github.io"
+baseurl: ""
+
+# Social links — leave any blank to hide it.
+social:
+  github: daelious
+  linkedin: ""        # e.g. "your-linkedin-slug"
+  huggingface: daelious
+  bluesky: ""         # e.g. "you.bsky.social"
+  mastodon: ""        # full URL, e.g. "https://hachyderm.io/@you"
+  itch: ""            # itch.io username (games)
+  soundcloud: ""      # SoundCloud username (music)
+  bandcamp: ""        # Bandcamp subdomain (music)
+  youtube: ""         # full channel URL
+
+# Shown in the hero "currently" panel on the home page.
+now:
+  - "Pivoting from DevOps into AI engineering"
+  - "Building LLM tooling with production-grade guardrails"
+  - "Making music and small games after hours"
+
+# ---------------------------------------------------------------
+# Build settings (GitHub Pages compatible)
+# ---------------------------------------------------------------
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter_opts:
+    disable: false
+permalink: /blog/:year/:month/:title/
+timezone: UTC
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope: { path: "", type: posts }
+    values:
+      layout: post
+  - scope: { path: "" }
+    values:
+      layout: page
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle

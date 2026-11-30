@@ -1,0 +1,13 @@
+{% assign s = site.social %}
+<ul class="social">
+  {% if s.github != "" and s.github %}<li><a href="https://github.com/{{ s.github }}" rel="me">GitHub</a></li>{% endif %}
+  {% if s.linkedin != "" and s.linkedin %}<li><a href="https://www.linkedin.com/in/{{ s.linkedin }}" rel="me">LinkedIn</a></li>{% endif %}
+  {% if s.huggingface != "" and s.huggingface %}<li><a href="https://huggingface.co/{{ s.huggingface }}" rel="me">Hugging Face</a></li>{% endif %}
+  {% if s.bluesky != "" and s.bluesky %}<li><a href="https://bsky.app/profile/{{ s.bluesky }}" rel="me">Bluesky</a></li>{% endif %}
+  {% if s.mastodon != "" and s.mastodon %}<li><a href="{{ s.mastodon }}" rel="me">Mastodon</a></li>{% endif %}
+  {% if s.itch != "" and s.itch %}<li><a href="https://{{ s.itch }}.itch.io" rel="me">itch.io</a></li>{% endif %}
+  {% if s.soundcloud != "" and s.soundcloud %}<li><a href="https://soundcloud.com/{{ s.soundcloud }}" rel="me">SoundCloud</a></li>{% endif %}
+  {% if s.bandcamp != "" and s.bandcamp %}<li><a href="https://{{ s.bandcamp }}.bandcamp.com" rel="me">Bandcamp</a></li>{% endif %}
+  {% if s.youtube != "" and s.youtube %}<li><a href="{{ s.youtube }}" rel="me">YouTube</a></li>{% endif %}
+  <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
+</ul>

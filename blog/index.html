@@ -1,0 +1,24 @@
+---
+title: Blog
+subtitle: Notes on infrastructure, AI engineering, and the things I make for fun.
+permalink: /blog/
+---
+{% assign all_tags = "" | split: "" %}
+{% for post in site.posts %}{% for t in post.tags %}{% assign tl = t | downcase %}{% unless all_tags contains tl %}{% assign all_tags = all_tags | push: tl %}{% endunless %}{% endfor %}{% endfor %}
+{% assign all_tags = all_tags | sort %}
+
+{% if all_tags.size > 0 %}
+<div class="filters" role="group" aria-label="Filter posts by tag" data-filter-target=".post-list .post-card" data-filter-attr="tags" data-filter-param="tag">
+  <button class="chip is-active" data-value="">All</button>
+  {% for t in all_tags %}<button class="chip" data-value="{{ t }}">#{{ t }}</button>{% endfor %}
+</div>
+{% endif %}
+
+<div class="post-list">
+  {% for post in site.posts %}
+    {% include post-card.html post=post %}
+  {% else %}
+    <p class="muted">No posts yet.</p>
+  {% endfor %}
+</div>
+<p class="muted small">Subscribe via <a href="{{ '/feed.xml' | relative_url }}">RSS</a>.</p>

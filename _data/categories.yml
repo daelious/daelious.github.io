@@ -1,0 +1,9 @@
+# Project categories, in the order the filter buttons appear.
+ai:
+  label: AI
+infra:
+  label: DevOps
+games:
+  label: Games
+music:
+  label: Music

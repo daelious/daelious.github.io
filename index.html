@@ -1,0 +1,101 @@
+---
+layout: default
+title: Home
+---
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">{{ site.author.role }}</p>
+      <h1>I build reliable infrastructure &mdash; <span class="grad">and the AI systems that run on it.</span></h1>
+      <p class="lead">
+        I'm {{ site.author.name }}, a DevOps-focused software engineer moving into AI engineering.
+        I care about the unglamorous parts that make AI actually work in production:
+        deployment, observability, evaluation, cost and reliability.
+        After hours I make music and small games.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="{{ '/projects/' | relative_url }}">See my work</a>
+        <a class="btn" href="{{ '/blog/' | relative_url }}">Read the blog</a>
+      </div>
+    </div>
+    <div class="terminal" aria-label="About me, as a terminal session">
+      <div class="terminal-bar"><span></span><span></span><span></span><em>~/{{ site.author.handle }}</em></div>
+      <pre><code><span class="p">$</span> whoami
+{{ site.author.handle }} — {{ site.author.role }}
+
+<span class="p">$</span> cat now.txt
+{% for n in site.now %}<span class="ok">✓</span> {{ n }}
+{% endfor %}
+<span class="p">$</span> ls ~/interests
+<span class="d">mlops/</span>  <span class="d">llm-systems/</span>  <span class="d">platform/</span>  <span class="d">music/</span>  <span class="d">games/</span>
+
+<span class="p">$</span> <span class="cursor">▍</span></code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="pillars">
+      <div class="pillar">
+        <h3><span class="pill-icon">⚙</span> DevOps &amp; Platform</h3>
+        <p>CI/CD, infrastructure as code, Kubernetes, and observability. Systems that deploy safely and tell you when they're unhappy.</p>
+      </div>
+      <div class="pillar">
+        <h3><span class="pill-icon">◆</span> AI Engineering</h3>
+        <p>LLM applications, RAG, agents and evals &mdash; built with the same rigor as any other production service.</p>
+      </div>
+      <div class="pillar">
+        <h3><span class="pill-icon">♪</span> Music &amp; Games</h3>
+        <p>Where I go to make things purely for fun. Tracks, sketches and jam games that occasionally get finished.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Featured work</h2>
+      <a href="{{ '/projects/' | relative_url }}">All projects &rarr;</a>
+    </div>
+    <div class="grid">
+      {% assign featured = site.data.projects | where: "featured", true %}
+      {% for project in featured limit: 3 %}
+        {% include project-card.html project=project %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Latest writing</h2>
+      <a href="{{ '/blog/' | relative_url }}">All posts &rarr;</a>
+    </div>
+    <div class="post-list">
+      {% for post in site.posts limit: 3 %}
+        {% include post-card.html post=post %}
+      {% else %}
+        <p class="muted">No posts yet &mdash; soon.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-card">
+      <div>
+        <h2>Let's build something.</h2>
+        <p class="muted">Open to AI engineering and platform roles, collaborations, and conversations about running AI in production.</p>
+      </div>
+      <div class="cta">
+        {% if site.author.email != "" and site.author.email %}<a class="btn btn-primary" href="mailto:{{ site.author.email }}">Email me</a>{% endif %}
+        {% if site.social.linkedin != "" and site.social.linkedin %}<a class="btn" href="https://www.linkedin.com/in/{{ site.social.linkedin }}">LinkedIn</a>{% endif %}
+        <a class="btn" href="https://github.com/{{ site.social.github }}">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
