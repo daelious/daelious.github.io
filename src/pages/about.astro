@@ -1,0 +1,41 @@
+---
+import Page from "../layouts/Page.astro";
+import SocialLinks from "../components/SocialLinks.astro";
+import { author } from "../config";
+
+// TODO: Make this yours. Everything below is a starting point.
+const skills = [
+  { title: "AI / ML", items: ["LLM APIs & tool use", "RAG & vector search", "Agents & workflows", "Evals & guardrails", "Hugging Face ecosystem"] },
+  { title: "Platform", items: ["Kubernetes & containers", "Terraform / IaC", "CI/CD & GitOps", "Observability", "Cloud (AWS / GCP / Azure)"] },
+  { title: "Languages", items: ["Python", "Go", "Bash", "TypeScript", "SQL"] },
+];
+---
+<Page title="About" subtitle="Infrastructure engineer, aspiring AI engineer, part-time musician and game tinkerer.">
+  <p>
+    Hi, I'm <strong>{author.name}</strong>. I'm a software engineer who has spent my career on the
+    DevOps side of the house: build pipelines, cloud infrastructure, Kubernetes, observability,
+    and the on-call work that keeps it all running.
+  </p>
+  <h2>Why AI engineering</h2>
+  <p>
+    Most of the work in shipping AI isn't the model. It's everything around it: serving, scaling,
+    evaluating, monitoring, keeping costs sane, and failing gracefully. That's the same work I've
+    been doing for years, with a new kind of workload. I'm now focusing on <strong>building
+    LLM-powered systems that are reliable enough to trust in production</strong>.
+  </p>
+  <h2>What I work with</h2>
+  <div class="skills">
+    {skills.map((s) => (
+      <div><h3>{s.title}</h3><ul>{s.items.map((i) => <li>{i}</li>)}</ul></div>
+    ))}
+  </div>
+  <h2>Off the clock</h2>
+  <p>
+    I make music — mostly electronic, mostly late at night — and build small games, usually for
+    game jams. Both are where I get to play without a pager. You'll find some of it on the
+    <a href="/projects/">projects page</a>.
+  </p>
+  <h2>Get in touch</h2>
+  <p>The best way to reach me is through any of these:</p>
+  <SocialLinks />
+</Page>
