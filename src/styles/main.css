@@ -8,7 +8,7 @@
   --maxw: 1120px;
   --narrow: 740px;
   --accent: #38e0c4;   /* teal: infra */
-  --accent-2: #a78bfa; /* violet: AI */
+  --accent-2: #a78bfa; /* violet: CI-CD and data */
   --accent-3: #f472b6; /* pink: music/games */
 }
 [data-theme="dark"] {
@@ -148,8 +148,8 @@ img { max-width: 100%; height: auto; }
 .chip.is-active { color: var(--text); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
 
 .badge { font-family: var(--font-mono); font-size: .75rem; font-weight: 600; padding: .2rem .55rem; border-radius: 6px; text-transform: uppercase; letter-spacing: .04em; }
-.badge-ai { color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 14%, transparent); }
-.badge-infra { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.badge-delivery, .badge-data { color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 14%, transparent); }
+.badge-platform { color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
 .badge-games, .badge-music { color: var(--accent-3); background: color-mix(in srgb, var(--accent-3) 14%, transparent); }
 
 .tags { list-style: none; padding: 0; margin: .5rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem; }
@@ -298,3 +298,7 @@ pre.astro-code code { background: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Card tags and social links keep their own spacing inside prose pages. */
+.prose .stack, .prose .social { padding-left: 0; }
+.prose .stack li { margin: 0; }

@@ -6,7 +6,7 @@ const { project: p } = Astro.props;
 <article class="project-card" data-category={p.category}>
   <div class="project-top">
     <span class={`badge badge-${p.category}`}>{categories[p.category]}</span>
-    {p.status && <span class="status">{p.status}</span>}
+    {p.org && <span class="status">{p.org}</span>}
   </div>
   <h3>{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h3>
   <p>{p.description}</p>

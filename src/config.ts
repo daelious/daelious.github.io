@@ -5,20 +5,20 @@
 export const site = {
   title: "daelious",
   description:
-    "DevOps-minded software engineer moving into AI engineering. Writing about infrastructure, LLM systems, and the music and games I make for fun.",
+    "Platform and DevOps engineer working on Kubernetes, infrastructure as code and CI/CD. Notes on platform work, and the music and games I make for fun.",
   url: "https://keithmeyer.dev",
 };
 
 export const author = {
   name: "Keith Meyer",
   handle: "daelious",
-  role: "DevOps Engineer → AI Engineer",
+  role: "Platform & DevOps Engineer",
   email: "meyer.keith@gmail.com", // "" to hide
 };
 
 export const social = {
   github: "daelious",
-  linkedin: "", // slug, e.g. "your-name"
+  linkedin: "keith-meyer-software",
   huggingface: "daelious",
   bluesky: "", // handle, e.g. "you.bsky.social"
   mastodon: "", // full URL
@@ -30,10 +30,11 @@ export const social = {
 
 // Shown in the hero terminal and on the Now page.
 export const now = [
-  "Pivoting from DevOps into AI engineering",
-  "Building LLM tooling with production-grade guardrails",
-  "Making music and small games after hours",
+  "Automating Azure infrastructure and releases",
+  "Building custom skills and plugins for AI coding agents",
+  "Making music and small games for fun",
 ];
+export const nowUpdated = "December 2026"; // change this when you edit the list
 
 export const nav = [
   { label: "Blog", href: "/blog/" },

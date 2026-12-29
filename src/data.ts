@@ -1,13 +1,17 @@
 // ---------------------------------------------------------------
-// Your projects. These are EXAMPLES — replace them with your own.
+// Your projects.
 //
-//   category: "ai" | "infra" | "games" | "music"
-//   featured: true to show on the home page
+//   category: one of the keys in `categories` below
+//   featured: true to show on the home page (first three)
+//   org:      where the work was done, shown at the top right of the card
 //   embed:    optional iframe URL (Bandcamp/SoundCloud/itch.io player)
+//
+// The filter on the projects page only shows categories that are in use.
 // ---------------------------------------------------------------
 export const categories = {
-  ai: "AI",
-  infra: "DevOps",
+  platform: "Platform",
+  delivery: "CI/CD",
+  data: "Data",
   games: "Games",
   music: "Music",
 } as const;
@@ -18,7 +22,7 @@ export interface Project {
   name: string;
   description: string;
   category: Category;
-  status?: string;
+  org?: string;
   featured?: boolean;
   url?: string;
   stack?: string[];
@@ -28,57 +32,58 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    name: "LLM Gateway",
-    category: "ai",
-    status: "In progress",
+    name: "Self-service cloud onboarding",
+    category: "platform",
+    org: "Humana",
     featured: true,
     description:
-      "A self-hosted gateway that routes prompts across model providers with rate limiting, cost tracking, caching and request tracing — treating LLM calls like any other production dependency.",
-    stack: ["Python", "FastAPI", "Redis", "OpenTelemetry", "Docker"],
-    links: [{ label: "Code", url: "https://github.com/daelious" }],
+      "Led the team that built automated onboarding for Humana's cloud platform, so application teams could set themselves up. It cut application spin-up time by 78% and was adopted across hundreds of developers.",
+    stack: ["Self-service", "Automation", "Cloud platform"],
   },
   {
-    name: "RAG over runbooks",
-    category: "ai",
-    status: "Prototype",
+    name: "Infrastructure Quality Framework",
+    category: "delivery",
+    org: "Humana",
     featured: true,
     description:
-      "Retrieval-augmented assistant that answers on-call questions from internal runbooks and post-mortems, with citations and an eval harness to catch regressions.",
-    stack: ["Python", "Embeddings", "pgvector", "Evals"],
-    links: [{ label: "Code", url: "https://github.com/daelious" }],
+      "An automated CI/CD framework that validates infrastructure as code before it ships. I'm a co-inventor on the two US patents granted for it, in 2024 and 2025.",
+    stack: ["Terraform", "Infrastructure as code", "CI/CD"],
+    links: [
+      { label: "US 12,026,082", url: "https://patents.justia.com/patent/12026082" },
+      { label: "US 12,360,880", url: "https://patents.justia.com/patent/12360880" },
+    ],
   },
   {
-    name: "Ephemeral preview environments",
-    category: "infra",
-    status: "Shipped",
+    name: "Istio service mesh",
+    category: "platform",
+    org: "Humana",
     featured: true,
     description:
-      "Spin up a full-stack environment per pull request and tear it down on merge. Infrastructure as code, GitOps deploys, zero manual steps.",
-    stack: ["Terraform", "Kubernetes", "Argo CD", "GitHub Actions"],
+      "Set up Istio in production for other teams' applications, including the ingress gateways, then ran and upgraded it. I was responsible for it for at least two years and helped teams track down errors along the way.",
+    stack: ["Istio", "Kubernetes", "Argo CD"],
   },
   {
-    name: "Observability starter kit",
-    category: "infra",
-    status: "Shipped",
+    name: "Kubernetes platform design",
+    category: "platform",
+    org: "Humana",
     description:
-      "Opinionated metrics, logs and traces setup for small teams — dashboards and alerts that page on symptoms, not noise.",
-    stack: ["Prometheus", "Grafana", "Loki", "OpenTelemetry"],
+      "Contributed to the initial design of a Kubernetes platform on Azure and Google Cloud, including decisions on the AKS architecture. Helped write the first custom Terraform modules, and played a key role in choosing Argo CD and designing how it was used.",
+    stack: ["AKS", "GKE", "Terraform", "Argo CD"],
   },
   {
-    name: "Untitled jam game",
-    category: "games",
-    status: "Jam build",
+    name: "Build and release event system",
+    category: "data",
+    org: "Humana",
     description:
-      "A small game made over a weekend game jam. Short, strange, and playable in the browser.",
-    stack: ["Godot", "GDScript"],
-    links: [{ label: "Play", url: "https://itch.io" }],
+      "Designed a system that collected, stored and processed Azure DevOps events, built the proof of concept, then led the team that extended it. It held about 500 million records and fed the data science team's build and release predictions.",
+    stack: ["Azure Service Bus", "BigQuery", "Bigtable", "Azure DevOps"],
   },
   {
-    name: "Late-night sessions",
-    category: "music",
-    status: "Ongoing",
-    description: "Electronic tracks and sketches made after the terminal closes for the day.",
-    stack: ["DAW", "Synths"],
-    // embed: "https://bandcamp.com/EmbeddedPlayer/album=XXXX/size=small/",
+    name: "Anonymized data access pipeline",
+    category: "data",
+    org: "Khan Academy",
+    description:
+      "Worked with data science and engineering teams to design a secure, automated pipeline that gives access to anonymized data.",
+    stack: ["Go", "Kotlin", "Java"],
   },
 ];

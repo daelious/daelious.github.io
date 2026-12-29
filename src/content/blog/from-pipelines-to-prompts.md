@@ -3,6 +3,7 @@ title: "From pipelines to prompts: why I'm moving into AI engineering"
 description: "DevOps skills transfer to AI engineering better than you'd think. Here's why I'm making the jump and what this blog will cover."
 date: 2026-11-30
 tags: [ai, devops, career]
+draft: true
 ---
 
 <!-- TODO: This is a starter post. Rewrite it in your own words. -->
