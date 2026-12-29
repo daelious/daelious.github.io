@@ -16,27 +16,27 @@ const posts = (await getCollection("blog", (p) => !p.data.draft))
     <div class="container hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">{author.role}</p>
-        <h1>I build reliable infrastructure — <span class="grad">and the AI systems that run on it.</span></h1>
+        <h1>I build platforms that help teams <span class="grad">ship software safely.</span></h1>
         <p class="lead">
-          I'm {author.name}, a DevOps-focused software engineer moving into AI engineering.
-          I care about the unglamorous parts that make AI actually work in production:
-          deployment, observability, evaluation, cost and reliability.
-          After hours I make music and small games.
+          I'm {author.name}, a platform and DevOps engineer with more than 12 years in software.
+          I work on Kubernetes, infrastructure as code, CI/CD and self-service tooling,
+          mostly on Azure and Google Cloud.
+          I also make music and small games for fun.
         </p>
         <div class="cta">
           <a class="btn btn-primary" href="/projects/">See my work</a>
-          <a class="btn" href="/blog/">Read the blog</a>
+          {posts.length > 0 ? <a class="btn" href="/blog/">Read the blog</a> : <a class="btn" href="/about/">About me</a>}
         </div>
       </div>
       <div class="terminal" aria-label="About me, as a terminal session">
         <div class="terminal-bar"><span></span><span></span><span></span><em>~/{author.handle}</em></div>
         <pre><code><span class="p">$</span> whoami
-{author.handle} — {author.role}
+{author.handle}: {author.role}
 
 <span class="p">$</span> cat now.txt
 {now.map((n) => <Fragment><span class="ok">✓</span> {n}{"\n"}</Fragment>)}
 <span class="p">$</span> ls ~/interests
-<span class="d">mlops/</span>  <span class="d">llm-systems/</span>  <span class="d">platform/</span>  <span class="d">music/</span>  <span class="d">games/</span>
+<span class="d">platform/</span>  <span class="d">devops/</span>  <span class="d">music/</span>  <span class="d">games/</span>
 
 <span class="p">$</span> <span class="cursor">▍</span></code></pre>
       </div>
@@ -48,15 +48,15 @@ const posts = (await getCollection("blog", (p) => !p.data.draft))
       <div class="pillars">
         <div class="pillar">
           <h3><span class="pill-icon">⚙</span> DevOps &amp; Platform</h3>
-          <p>CI/CD, infrastructure as code, Kubernetes, and observability. Systems that deploy safely and tell you when they're unhappy.</p>
+          <p>CI/CD, infrastructure as code, Kubernetes and self-service tooling. The groundwork that lets other teams ship without waiting on anyone.</p>
         </div>
         <div class="pillar">
-          <h3><span class="pill-icon">◆</span> AI Engineering</h3>
-          <p>LLM applications, RAG, agents and evals — built with the same rigor as any other production service.</p>
+          <h3><span class="pill-icon">◆</span> AI-Assisted Development</h3>
+          <p>I use GitHub Copilot every day, review the code it writes, and build custom skills and plugins for it.</p>
         </div>
         <div class="pillar">
           <h3><span class="pill-icon">♪</span> Music &amp; Games</h3>
-          <p>Where I go to make things purely for fun. Tracks, sketches and jam games that occasionally get finished.</p>
+          <p>What I make in my own time, purely for fun.</p>
         </div>
       </div>
     </div>
@@ -69,20 +69,20 @@ const posts = (await getCollection("blog", (p) => !p.data.draft))
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-head"><h2>Latest writing</h2><a href="/blog/">All posts →</a></div>
-      <div class="post-list">
-        {posts.length ? posts.map((post) => <PostCard post={post} />) : <p class="muted">No posts yet — soon.</p>}
+  {posts.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><h2>Latest writing</h2><a href="/blog/">All posts →</a></div>
+        <div class="post-list">{posts.map((post) => <PostCard post={post} />)}</div>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 
   <section class="section">
     <div class="container">
       <div class="contact-card">
         <div>
-          <h2>Let's build something.</h2>
+          <h2>Get in touch.</h2>
           <p class="muted">Always happy to talk about platform engineering, Kubernetes, and infrastructure as code.</p>
         </div>
         <div class="cta">

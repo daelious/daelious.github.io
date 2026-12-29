@@ -18,7 +18,7 @@ Requires Node 22+.
 | What | Where |
 | --- | --- |
 | Name, email, social links, "now" list | `src/config.ts` |
-| Projects (AI, DevOps, games, music) | `src/data.ts` |
+| Projects | `src/data.ts` |
 | About / Now pages | `src/pages/about.astro`, `src/pages/now.astro` |
 | Blog posts | `src/content/blog/*.md` |
 | Styles | `src/styles/main.css` |
